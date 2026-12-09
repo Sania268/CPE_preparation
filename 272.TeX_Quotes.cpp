@@ -1,33 +1,42 @@
 
-
 #include <iostream>
 #include <string>
 using namespace std;
 
-int main () {
-    
-    string line;
+int main() {
+
+    // Declare variables
+    string s;
     bool opening = true;
-    
-    while (getline(cin, line)) {
-        
-        for (int i = 0; i < line.length(); i++) {
-            
-            if(line[i] == '"') {
+
+    // Read each line until EOF
+    while (getline(cin, s)) {
+
+        // Iterate through each character
+        for (int i = 0; i < s.size(); i++) {
+
+            // Check for quotation marks
+            if (s[i] == '"') {
+
                 if (opening) {
                     cout << "``";
                 }
                 else {
-                    cout << "''" ;
+                    cout << "''";
                 }
+
+                // Change the Boolean state
                 opening = !opening;
             }
             else {
-                cout << line[i];
+                // Print other characters unchanged
+                cout << s[i];
             }
         }
+
+        // Move to the next line
         cout << endl;
     }
-    
+
     return 0;
 }
